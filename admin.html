@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#005A5E" />
+  <title>لوحة الإدارة | مسارات الخير</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <div class="container admin-head-inner">
+      <a class="brand" href="index.html"><img src="brand-logo.svg" width="240" height="84" alt="Masarat Al Khair logo" /></a>
+      <div class="admin-actions">
+        <button class="lang-toggle" id="langToggle" type="button"><span class="lang-current">EN</span></button>
+        <a class="btn btn-small btn-teal" href="index.html" data-ar="العودة للموقع" data-en="Back to Website">العودة للموقع</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="container admin-hero">
+      <div>
+        <span class="section-kicker" data-ar="لوحة إدارة تجريبية" data-en="Demo admin dashboard">لوحة إدارة تجريبية</span>
+        <h1 data-ar="تابع التبرعات والحملات والتقارير من مكان واحد." data-en="Track donations, campaigns, and reports from one place.">تابع التبرعات والحملات والتقارير من مكان واحد.</h1>
+        <p data-ar="هذه لوحة HTML/CSS/JS تجريبية تعتمد على localStorage. في الإنتاج يجب ربطها بقاعدة بيانات، تسجيل دخول آمن، وصلاحيات مستخدمين." data-en="This is an HTML/CSS/JS demo dashboard using localStorage. In production, connect it to a database, secure login, and user permissions.">هذه لوحة HTML/CSS/JS تجريبية تعتمد على localStorage. في الإنتاج يجب ربطها بقاعدة بيانات، تسجيل دخول آمن، وصلاحيات مستخدمين.</p>
+      </div>
+      <button class="btn btn-gold" id="seedDemoBtn" type="button" data-ar="إضافة بيانات تجريبية" data-en="Add Demo Data">إضافة بيانات تجريبية</button>
+    </section>
+
+    <section class="container dashboard-grid">
+      <article class="dash-card"><span data-ar="إجمالي التبرعات" data-en="Total donations">إجمالي التبرعات</span><strong id="dashTotal">$0</strong></article>
+      <article class="dash-card"><span data-ar="عدد التبرعات" data-en="Donation count">عدد التبرعات</span><strong id="dashCount">0</strong></article>
+      <article class="dash-card"><span data-ar="متوسط التبرع" data-en="Average gift">متوسط التبرع</span><strong id="dashAverage">$0</strong></article>
+      <article class="dash-card"><span data-ar="تبرعات شهرية" data-en="Monthly gifts">تبرعات شهرية</span><strong id="dashMonthly">0</strong></article>
+    </section>
+
+    <section class="container admin-layout">
+      <div class="admin-panel">
+        <div class="panel-head">
+          <h2 data-ar="آخر التبرعات" data-en="Recent donations">آخر التبرعات</h2>
+          <button class="btn btn-small btn-teal" id="exportAdminCsv" type="button" data-ar="تصدير CSV" data-en="Export CSV">تصدير CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table class="donation-table">
+            <thead><tr><th data-ar="الإيصال" data-en="Receipt">الإيصال</th><th data-ar="المتبرع" data-en="Donor">المتبرع</th><th data-ar="المشروع" data-en="Project">المشروع</th><th data-ar="المبلغ" data-en="Amount">المبلغ</th><th data-ar="النوع" data-en="Type">النوع</th></tr></thead>
+            <tbody id="donationRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="admin-panel">
+        <h2 data-ar="تعديل حملة تجريبي" data-en="Demo campaign editor">تعديل حملة تجريبي</h2>
+        <form class="campaign-form" id="campaignForm">
+          <label data-ar="اسم الحملة" data-en="Campaign name">اسم الحملة</label>
+          <input name="campaignName" value="طريق الوادي الأخضر" />
+          <label data-ar="الهدف بالدولار" data-en="Goal in USD">الهدف بالدولار</label>
+          <input type="number" name="campaignGoal" value="150000" />
+          <label data-ar="المبلغ المجمع" data-en="Raised amount">المبلغ المجمع</label>
+          <input type="number" name="campaignRaised" value="92000" />
+          <button class="btn btn-gold btn-wide" type="submit" data-ar="حفظ التعديل التجريبي" data-en="Save Demo Update">حفظ التعديل التجريبي</button>
+        </form>
+        <div class="campaign-preview" id="campaignPreview"></div>
+      </aside>
+    </section>
+
+    <section class="container handover-note">
+      <h2 data-ar="ملاحظة إنتاجية مهمة" data-en="Important production note">ملاحظة إنتاجية مهمة</h2>
+      <p data-ar="لوحة الإدارة الحقيقية تحتاج Login، Roles، Database، Server-side payment validation، Webhooks، Backup، Audit logs، و SSL." data-en="A real admin dashboard needs login, roles, database, server-side payment validation, webhooks, backups, audit logs, and SSL.">لوحة الإدارة الحقيقية تحتاج Login، Roles، Database، Server-side payment validation، Webhooks، Backup، Audit logs، و SSL.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
